@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,6 +21,11 @@
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
     </svg>
+  </button>
+
+  <!-- Language toggle button for RTL support -->
+  <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Arabic">
+    <span class="lang-text">العربية</span>
   </button>
 
   <!-- Header / Hero Section -->
@@ -169,10 +174,102 @@
     </div>
     </div>
   </section>
+
+  <!-- Three-Column Info Section about Intel -->
+  <section class="info-section">
+    <div class="info-container">
+      
+      <!-- Column 1: RISE Strategy -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <h3>RISE Strategy</h3>
+        </div>
+        <p class="info-card-text">
+          Intel's RISE strategy—Responsible, Inclusive, Sustainable, Enabling—guides the company's commitment to transforming the future of computing. Through 2030 goals focused on climate action, water stewardship, and supply chain responsibility, Intel drives meaningful progress across the semiconductor industry.
+        </p>
+        <button class="learn-more-btn">Learn More</button>
+      </div>
+
+      <!-- Column 2: Commitment -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <h3>Commitment</h3>
+        </div>
+        <p class="info-card-text">
+          Intel is dedicated to achieving net-zero greenhouse gas emissions by 2040 and ensuring 50% reduction in water consumption intensity by 2030. The company invests in renewable energy, energy-efficient manufacturing, and advanced chemical abatement technologies to lead by example in environmental responsibility.
+        </p>
+        <button class="learn-more-btn">Learn More</button>
+      </div>
+
+      <!-- Column 3: Water & Waste -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <h3>Water & Waste</h3>
+        </div>
+        <p class="info-card-text">
+          Intel recognizes that water and waste management are critical to sustainable semiconductor manufacturing. The company has implemented advanced recycling programs, wastewater treatment systems, and water reclamation technologies to minimize environmental impact while maintaining operational excellence.
+        </p>
+        <button class="learn-more-btn">Learn More</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Subscription Form Section -->
+  <section class="subscription-section">
+    <div class="subscription-container">
+      <h2>Stay Updated on Intel's Sustainability Journey</h2>
+      <p>Subscribe to receive latest updates on Intel's sustainability initiatives and progress toward our 2030 and 2040 goals.</p>
+      
+      <form class="subscription-form" method="POST">
+        <div class="form-group">
+          <input 
+            type="email" 
+            class="email-input" 
+            placeholder="Enter your email address" 
+            required 
+            aria-label="Email address for subscription"
+          />
+          <button type="submit" class="subscribe-btn">Subscribe</button>
+        </div>
+        <p class="form-note">We respect your privacy. Unsubscribe at any time.</p>
+      </form>
+    </div>
+  </section>
   
-  <!-- Footer -->
+  <!-- Footer Contact Bar -->
   <footer>
-    <p>Scroll to view timeline | Hover over cards to learn more!</p>
+    <h3>Contact Us</h3>
+    <div class="connection-bar">
+        <!-- Email Support -->
+        <a href="mailto:sustainability@intel.com" class="connection-option" aria-label="Email support">
+          <svg class="connection-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22 6 12 13 2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="connection-text">Email Us</span>
+          <p class="connection-desc">sustainability@intel.com</p>
+        </a>
+
+        <!-- Helpdesk/Support -->
+        <a href="#" class="connection-option" aria-label="Knowledge base and FAQ">
+          <svg class="connection-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="12" y="16" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">?</text>
+          </svg>
+          <span class="connection-text">Help & FAQ</span>
+          <p class="connection-desc">Find answers instantly</p>
+        </a>
+
+        <!-- Phone Support -->
+        <a href="tel:+18778112574" class="connection-option" aria-label="Phone support">
+          <svg class="connection-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span class="connection-text">Call Support</span>
+          <p class="connection-desc">877-811-2574</p>
+        </a>
+      </div>
   </footer>
 
   <!-- Simple script to toggle day/night mode -->
@@ -184,7 +281,7 @@
     const nextCard = document.getElementById('nextCard');
     let currentIndex = 0;
 
-    // Check if we're on a small screen (vertical layout)
+    // Check if we're on a small screen
     function isSmallScreen() {
       return window.innerWidth < 768;
     }
@@ -199,14 +296,8 @@
       activeCard.classList.add('active');
 
       if (shouldScroll) {
-        // Use different scroll behavior for small vs large screens
-        if (isSmallScreen()) {
-          // Small screens: scroll vertically (block: center)
-          activeCard.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'center' });
-        } else {
-          // Large screens: scroll horizontally (inline: center)
-          activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        // All screens now use horizontal scrolling
+        activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     }
 
@@ -214,36 +305,48 @@
       let closestIndex = 0;
       let closestDistance = Infinity;
 
-      if (isSmallScreen()) {
-        // Small screens: track vertical scroll position
-        const containerCenter = cardsContainer.scrollTop + cardsContainer.offsetHeight / 2;
-        cards.forEach(function (card, index) {
-          const cardCenter = card.offsetTop + card.offsetHeight / 2;
-          const distance = Math.abs(containerCenter - cardCenter);
+      // All screens: track horizontal scroll position
+      const containerCenter = cardsContainer.scrollLeft + cardsContainer.offsetWidth / 2;
+      cards.forEach(function (card, index) {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(containerCenter - cardCenter);
 
-          if (distance < closestDistance) {
-            closestDistance = distance;
-            closestIndex = index;
-          }
-        });
-      } else {
-        // Large screens: track horizontal scroll position
-        const containerCenter = cardsContainer.scrollLeft + cardsContainer.offsetWidth / 2;
-        cards.forEach(function (card, index) {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const distance = Math.abs(containerCenter - cardCenter);
-
-          if (distance < closestDistance) {
-            closestDistance = distance;
-            closestIndex = index;
-          }
-        });
-      }
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
 
       if (closestIndex !== currentIndex) {
         setActiveCard(closestIndex, false);
       }
     }
+
+    // Touch swipe handling for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function handleSwipe() {
+      if (touchStartX - touchEndX > 50) {
+        // Swiped left - next card
+        const nextIndex = (currentIndex + 1) % cards.length;
+        setActiveCard(nextIndex, true);
+      }
+      if (touchEndX - touchStartX > 50) {
+        // Swiped right - previous card
+        const nextIndex = (currentIndex - 1 + cards.length) % cards.length;
+        setActiveCard(nextIndex, true);
+      }
+    }
+
+    cardsContainer.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+
+    cardsContainer.addEventListener('touchend', function (e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
 
     themeToggle.addEventListener('click', function () {
       document.body.classList.toggle('night');
@@ -253,6 +356,195 @@
       } else {
         themeToggle.setAttribute('aria-label', 'Switch to night mode');
       }
+    });
+
+    // Language toggle for RTL support with full translation
+    const languageToggle = document.getElementById('languageToggle');
+    const langText = document.querySelector('.lang-text');
+    const htmlElement = document.documentElement;
+
+    // Translation dictionary
+    const translations = {
+      en: {
+        'main-title': 'Sustainability Through the Ages',
+        'main-desc': 'Explore Intel\'s journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.',
+        'year-1968': '1968',
+        'title-1968': 'Intel Founded',
+        'desc-1968': 'Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.',
+        'year-1971': '1971',
+        'title-1971': 'First Microprocessor',
+        'desc-1971': 'Intel debuts the 4004, the world\'s first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices.',
+        'year-1978': '1978',
+        'title-1978': '8086 Processor',
+        'desc-1978': 'Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era.',
+        'year-1985': '1985',
+        'title-1985': '386 Processor',
+        'desc-1985': 'Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers.',
+        'year-2006': '2006',
+        'title-2006': 'Peak GHG Emissions',
+        'desc-2006': 'This year marks Intel\'s highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend.',
+        'year-2020': '2020',
+        'title-2020': 'RISE Strategy',
+        'desc-2020': 'Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction.',
+        'year-2022': '2022',
+        'title-2022': 'Net-Zero By 2040',
+        'desc-2022': 'Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives.',
+        'year-2023': '2023',
+        'title-2023': 'Renewable Electricity',
+        'desc-2023': 'The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel\'s long-term sustainability goals.',
+        'year-2024': '2024',
+        'title-2024': 'Sustainability Summit',
+        'desc-2024': 'Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing.',
+        'info-rise': 'RISE Strategy',
+        'info-rise-desc': 'Intel\'s RISE strategy—Responsible, Inclusive, Sustainable, Enabling—guides the company\'s commitment to transforming the future of computing. Through 2030 goals focused on climate action, water stewardship, and supply chain responsibility, Intel drives meaningful progress across the semiconductor industry.',
+        'info-commitment': 'Commitment',
+        'info-commitment-desc': 'Intel is dedicated to achieving net-zero greenhouse gas emissions by 2040 and ensuring 50% reduction in water consumption intensity by 2030. The company invests in renewable energy, energy-efficient manufacturing, and advanced chemical abatement technologies to lead by example in environmental responsibility.',
+        'info-water': 'Water & Waste',
+        'info-water-desc': 'Intel recognizes that water and waste management are critical to sustainable semiconductor manufacturing. The company has implemented advanced recycling programs, wastewater treatment systems, and water reclamation technologies to minimize environmental impact while maintaining operational excellence.',
+        'learn-more': 'Learn More',
+        'subscribe-title': 'Stay Updated on Intel\'s Sustainability Journey',
+        'subscribe-desc': 'Subscribe to receive latest updates on Intel\'s sustainability initiatives and progress toward our 2030 and 2040 goals.',
+        'email-placeholder': 'Enter your email address',
+        'subscribe-btn': 'Subscribe',
+        'privacy-note': 'We respect your privacy. Unsubscribe at any time.',
+        'contact-us': 'Contact Us',
+        'email-label': 'Email Us',
+        'email-value': 'sustainability@intel.com',
+        'help-label': 'Help & FAQ',
+        'help-value': 'Find answers instantly',
+        'call-label': 'Call Support',
+        'call-value': '877-811-2574'
+      },
+      ar: {
+        'main-title': 'الاستدامة عبر العصور',
+        'main-desc': 'اكتشف رحلة Intel عبر الزمن، واكتشف كيف ساهم التزامنا بالابتكار في صياغة مستقبل أكثر استدامة للتكنولوجيا وكوكبنا.',
+        'year-1968': '1968',
+        'title-1968': 'تأسيس Intel',
+        'desc-1968': 'قام روبرت نويس وجوردون مور بإعادة تسمية شركة NM Electronics المشكلة حديثاً إلى Intel Corporation، مما وضع الأساس لعقود من الابتكار التكنولوجي.',
+        'year-1971': '1971',
+        'title-1971': 'أول معالج دقيق',
+        'desc-1971': 'تطلق Intel معالج 4004، أول معالج دقيق تجاري في العالم، مما أشعل ثورة المعالجات الدقيقة وسرّع مستقبل أجهزة الكمبيوتر.',
+        'year-1978': '1978',
+        'title-1978': 'معالج 8086',
+        'desc-1978': 'إطلاق معالج 8086، الذي يؤسس معمارية x86 التي تقود أجهزة الكمبيوتر الشخصية والخوادم في العصر الحديث.',
+        'year-1985': '1985',
+        'title-1985': 'معالج 386',
+        'desc-1985': 'تقدم Intel معالج 386 بمعمارية 32 بت، مما يفتح عهداً جديداً من الأداء والمعالجة المتعددة لأجهزة الكمبيوتر الشخصية.',
+        'year-2006': '2006',
+        'title-2006': 'ذروة انبعاثات الغازات الدفيئة',
+        'desc-2006': 'تمثل هذه السنة أعلى انبعاثات غازات دفيئة سنوية تاريخية لـ Intel. على مدى السنوات اللاحقة، تستثمر Intel بكثافة في التقنيات الكيميائية والطاقة المتجددة والتصنيع الموفر للطاقة.',
+        'year-2020': '2020',
+        'title-2020': 'استراتيجية RISE',
+        'desc-2020': 'تطلق Intel استراتيجيتها RISE (المسؤولة والشاملة والمستدامة والممكّنة) وأهدافها لعام 2030، بهدف تحقيق تقدم على مستوى الصناعة في العمل المناخي والإدارة المائية وتقليل النفايات.',
+        'year-2022': '2022',
+        'title-2022': 'صفر انبعاثات بحلول 2040',
+        'desc-2022': 'تعلن Intel عن التزامها بتحقيق صافي انبعاثات غازات دفيئة صفرية (الجلود 1 و 2) عبر عملياتها العالمية بحلول عام 2040.',
+        'year-2023': '2023',
+        'title-2023': 'الكهرباء المتجددة',
+        'desc-2023': 'تحقق الشركة 99٪ استخدام كهرباء متجددة عالمياً، مما يساعد على تقليل انبعاثات الكربون بشكل كبير وتعزيز التقدم نحو أهداف Intel طويلة الأجل في الاستدامة.',
+        'year-2024': '2024',
+        'title-2024': 'قمة الاستدامة',
+        'desc-2024': 'تستضيف Intel قمتها الأولى للاستدامة، حيث توحد الموردين والمسؤولين الحكوميين وقادة الصناعة للتعاون في تصنيع أشباه الموصلات المستدامة من الجيل التالي.',
+        'info-rise': 'استراتيجية RISE',
+        'info-rise-desc': 'توجّه استراتيجية Intel RISE—المسؤولة والشاملة والمستدامة والممكّنة—التزام الشركة بتحويل مستقبل الحوسبة. من خلال أهداف عام 2030 المركزة على العمل المناخي وإدارة المياه والمسؤولية عن سلسلة التوريد، تحقق Intel تقدماً ملموساً عبر صناعة أشباه الموصلات.',
+        'info-commitment': 'الالتزام',
+        'info-commitment-desc': 'تلتزم Intel بتحقيق صافي انبعاثات غازات دفيئة صفرية بحلول عام 2040 وضمان تقليل 50٪ من كثافة استهلاك المياه بحلول عام 2030. تستثمر الشركة في الطاقة المتجددة والتصنيع الموفر للطاقة والتقنيات الكيميائية المتقدمة لتكون قدوة في المسؤولية البيئية.',
+        'info-water': 'المياه والنفايات',
+        'info-water-desc': 'تدرك Intel أن إدارة المياه والنفايات حاسمة في التصنيع المستدام لأشباه الموصلات. طبقت الشركة برامج إعادة تدوير متقدمة وأنظمة معالجة مياه الصرف وتقنيات استعادة المياه لتقليل التأثير البيئي مع الحفاظ على التميز التشغيلي.',
+        'learn-more': 'اعرف المزيد',
+        'subscribe-title': 'ابقَ مطلعاً على رحلة Intel في الاستدامة',
+        'subscribe-desc': 'اشترك لتلقي أحدث التحديثات حول مبادرات الاستدامة في Intel والتقدم نحو أهدافنا لعام 2030 و 2040.',
+        'email-placeholder': 'أدخل عنوان بريدك الإلكتروني',
+        'subscribe-btn': 'اشترك',
+        'privacy-note': 'نحترم خصوصيتك. ألغِ الاشتراك في أي وقت.',
+        'contact-us': 'اتصل بنا',
+        'email-label': 'راسلنا عبر البريد الإلكتروني',
+        'email-value': 'sustainability@intel.com',
+        'help-label': 'المساعدة والأسئلة الشائعة',
+        'help-value': 'ابحث عن الإجابات فوراً',
+        'call-label': 'دعم الهاتف',
+        'call-value': '877-811-2574'
+      }
+    };
+
+    // Function to translate page content
+    function translatePage(lang) {
+      const trans = translations[lang];
+      
+      // Header
+      document.querySelector('header h1').textContent = trans['main-title'];
+      document.querySelector('header p').textContent = trans['main-desc'];
+      
+      // Timeline cards
+      const cardTitles = ['1968', '1971', '1978', '1985', '2006', '2020', '2022', '2023', '2024'];
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(function(card, index) {
+        const year = cardTitles[index];
+        card.querySelector('h2').textContent = trans[`year-${year}`];
+        card.querySelector('h3').textContent = trans[`title-${year}`];
+        card.querySelector('.card-details').textContent = trans[`desc-${year}`];
+      });
+      
+      // Info section
+      const infoCards = document.querySelectorAll('.info-card');
+      const infoKeys = ['rise', 'commitment', 'water'];
+      infoCards.forEach(function(card, index) {
+        const key = infoKeys[index];
+        card.querySelector('h3').textContent = trans[`info-${key}`];
+        card.querySelector('.info-card-text').textContent = trans[`info-${key}-desc`];
+        card.querySelector('.learn-more-btn').textContent = trans['learn-more'];
+      });
+      
+      // Subscription section
+      document.querySelector('.subscription-section h2').textContent = trans['subscribe-title'];
+      document.querySelector('.subscription-section > div > p').textContent = trans['subscribe-desc'];
+      document.querySelector('.email-input').placeholder = trans['email-placeholder'];
+      document.querySelector('.subscribe-btn').textContent = trans['subscribe-btn'];
+      document.querySelector('.form-note').textContent = trans['privacy-note'];
+      
+      // Footer
+      document.querySelector('footer h3').textContent = trans['contact-us'];
+      const connectionOptions = document.querySelectorAll('.connection-option');
+      connectionOptions[0].querySelector('.connection-text').textContent = trans['email-label'];
+      connectionOptions[1].querySelector('.connection-text').textContent = trans['help-label'];
+      connectionOptions[2].querySelector('.connection-text').textContent = trans['call-label'];
+    }
+
+    // Check for saved language preference
+    const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
+    if (savedLanguage === 'ar') {
+      htmlElement.lang = 'ar';
+      htmlElement.dir = 'rtl';
+      langText.textContent = 'English';
+      translatePage('ar');
+    }
+
+    languageToggle.addEventListener('click', function () {
+      // Add transitioning class for smooth animation
+      htmlElement.classList.add('transitioning');
+      
+      if (htmlElement.dir === 'ltr') {
+        // Switch to Arabic (RTL)
+        htmlElement.lang = 'ar';
+        htmlElement.dir = 'rtl';
+        langText.textContent = 'English';
+        languageToggle.setAttribute('aria-label', 'Switch to English');
+        localStorage.setItem('preferredLanguage', 'ar');
+        translatePage('ar');
+      } else {
+        // Switch to English (LTR)
+        htmlElement.lang = 'en';
+        htmlElement.dir = 'ltr';
+        langText.textContent = 'العربية';
+        languageToggle.setAttribute('aria-label', 'Switch to Arabic');
+        localStorage.setItem('preferredLanguage', 'en');
+        translatePage('en');
+      }
+      
+      // Remove transitioning class after animation completes
+      setTimeout(function() {
+        htmlElement.classList.remove('transitioning');
+      }, 500);
     });
 
     prevCard.addEventListener('click', function () {
