@@ -690,12 +690,15 @@ body.night .learn-more-btn:hover {
 .subscription-container {
   max-width: 600px;
   margin: 0 auto;
+  padding: 0 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .subscription-section h2 {
   margin: 0 0 16px 0;
   color: #0071c5;
-  font-size: 2em;
+  font-size: clamp(1.4em, 5vw, 2em);
   font-weight: 900;
   font-family: 'Roboto', sans-serif;
   letter-spacing: 0.5px;
@@ -703,9 +706,9 @@ body.night .learn-more-btn:hover {
 }
 
 .subscription-section p {
-  margin: 0 0 32px 0;
+  margin: 0 0 28px 0;
   color: #555;
-  font-size: 1em;
+  font-size: clamp(0.9em, 2.5vw, 1.05em);
   line-height: 1.7;
   transition: color 0.6s ease;
 }
@@ -715,6 +718,10 @@ body.night .learn-more-btn:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  align-items: center;
 }
 
 .form-group {
@@ -722,6 +729,9 @@ body.night .learn-more-btn:hover {
   flex-direction: column;
   gap: 12px;
   transition: flex-direction 0.5s ease;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 /* Email input styling */
@@ -734,6 +744,8 @@ body.night .learn-more-btn:hover {
   color: #1a1a1a;
   background: white;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.6s ease, color 0.6s ease;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .email-input::placeholder {
@@ -759,6 +771,8 @@ body.night .learn-more-btn:hover {
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.6s ease;
   box-shadow: 0 4px 15px rgba(0, 113, 197, 0.25);
+  box-sizing: border-box;
+  min-height: 48px;
 }
 
 .subscribe-btn:hover {
@@ -776,46 +790,109 @@ body.night .learn-more-btn:hover {
   font-size: 0.85em;
   color: #777;
   transition: color 0.6s ease;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
 }
 
 /* Responsive form for mobile */
 @media (max-width: 767px) {
   .subscription-section {
-    padding: 40px 20px;
+    padding: 40px 12px;
+  }
+
+  .subscription-container {
+    padding: 0 8px;
+    max-width: 100%;
   }
 
   .subscription-section h2 {
-    font-size: 1.6em;
-    margin-bottom: 12px;
-    line-height: 1.3;
+    margin-bottom: 14px;
+    line-height: 1.25;
+    padding: 0 8px;
   }
 
   .subscription-section p {
-    font-size: 0.95em;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     line-height: 1.6;
+    padding: 0 8px;
+  }
+
+  .subscription-form {
+    padding: 0 4px;
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .email-input {
-    padding: 14px 16px;
-    font-size: 1em;
+    padding: 15px 14px;
+    font-size: 16px;
     width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    max-width: 100%;
   }
 
   .subscribe-btn {
-    padding: 14px 24px;
-    font-size: 1em;
+    padding: 15px 24px;
+    font-size: 16px;
     width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-weight: 700;
+    max-width: 100%;
   }
 
   .form-note {
-    font-size: 0.85em;
+    font-size: 0.8em;
+    line-height: 1.5;
+    margin-top: 10px;
+    padding: 0 8px;
+    max-width: 100%;
+  }
+}
+
+/* Extra small screens - very compact mobile */
+@media (max-width: 400px) {
+  .subscription-section {
+    padding: 36px 8px;
+  }
+
+  .subscription-container {
+    padding: 0 4px;
+  }
+
+  .subscription-section h2 {
+    padding: 0 4px;
+  }
+
+  .subscription-section p {
+    padding: 0 4px;
+  }
+
+  .subscription-form {
+    padding: 0 2px;
+  }
+
+  .email-input {
+    padding: 14px 12px;
+    font-size: 16px;
+  }
+
+  .subscribe-btn {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .form-note {
+    padding: 0 4px;
+    font-size: 0.75em;
   }
 }
 
@@ -825,16 +902,33 @@ body.night .learn-more-btn:hover {
     display: flex;
     flex-direction: row;
     gap: 12px;
-    align-items: center;
+    align-items: stretch;
+    justify-content: center;
   }
 
   .email-input {
     flex: 1;
+    max-width: 400px;
   }
 
   .subscribe-btn {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* Tablet optimization for subscription */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .subscription-section {
+    padding: 50px 30px;
+  }
+
+  .subscription-container {
+    max-width: 90%;
+  }
+
+  .form-group {
+    max-width: 500px;
   }
 }
 
@@ -883,7 +977,7 @@ body.night .subscribe-btn:hover {
 footer {
   background: linear-gradient(90deg, #003d7a 0%, #0071c5 100%);
   color: white;
-  padding: 30px 20px 20px 20px;
+  padding: 40px 20px 30px 20px;
   margin-top: 0;
   transition: background 0.6s ease, color 0.6s ease;
 }
@@ -916,20 +1010,21 @@ footer h3 {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
+  padding: 14px 20px;
   background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
   color: white;
-  transition: transform 0.2s ease, background 0.3s ease;
+  transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  gap: 10px;
+  gap: 12px;
 }
 
 .connection-option:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* Connection icon styling */
@@ -955,33 +1050,88 @@ footer h3 {
 /* Connection description */
 .connection-desc {
   display: none;
+  margin: 0;
+  font-size: 0.85em;
+  opacity: 0.9;
+  font-weight: 400;
 }
 
 /* Mobile responsive */
 @media (max-width: 767px) {
   footer {
-    padding: 40px 20px 30px 20px;
+    padding: 40px 12px 30px 12px;
   }
 
   footer h3 {
-    font-size: 1.5em;
-    margin-bottom: 20px;
+    font-size: 1.6em;
+    margin-bottom: 24px;
+    font-weight: 700;
+    padding: 0 8px;
   }
 
   .connection-bar {
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    padding: 0 4px;
+    align-items: stretch;
   }
   
   .connection-option {
     width: 100%;
     max-width: 100%;
-    padding: 18px 20px;
+    padding: 20px 16px;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
   }
 
   .connection-icon {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .connection-text {
+    font-size: 1.05em;
+    font-weight: 700;
+    margin: 4px 0 2px 0;
+    word-wrap: break-word;
+  }
+
+  .connection-desc {
+    display: block;
+    font-size: 0.9em;
+    opacity: 0.85;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .connection-option:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Extra small screens footer optimization */
+@media (max-width: 400px) {
+  footer {
+    padding: 36px 8px 28px 8px;
+  }
+
+  footer h3 {
+    font-size: 1.5em;
+    padding: 0 4px;
+    margin-bottom: 20px;
+  }
+
+  .connection-bar {
+    padding: 0 2px;
+    gap: 10px;
+  }
+
+  .connection-option {
+    padding: 18px 12px;
   }
 
   .connection-text {
@@ -989,7 +1139,25 @@ footer h3 {
   }
 
   .connection-desc {
-    font-size: 0.9em;
+    font-size: 0.85em;
+  }
+}
+
+/* Tablet optimization for footer */
+@media (min-width: 768px) and (max-width: 1023px) {
+  footer {
+    padding: 40px 30px;
+  }
+
+  .connection-bar {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .connection-option {
+    flex: 1;
+    min-width: 200px;
+    max-width: 280px;
   }
 }
 
@@ -1170,6 +1338,14 @@ html[dir="rtl"] body.night .card {
   html[dir="rtl"] .card.active {
     border-right-width: 6px;
     border-left-width: 0;
+  }
+
+  html[dir="rtl"] .form-group {
+    flex-direction: column;
+  }
+
+  html[dir="rtl"] .connection-option {
+    flex-direction: column;
   }
 }
 
